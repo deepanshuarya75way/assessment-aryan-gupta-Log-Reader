@@ -53,26 +53,26 @@ export default function FolderPathInput({
 
     return (
         <form
-            className="rounded-lg border border-slate-800 bg-slate-900/60 shadow-sm shadow-black/20 transition hover:border-slate-700 hover:bg-slate-900"
+            className="rounded-lg border border-app-border bg-app-surface-muted shadow-sm shadow-black/10 transition hover:border-app-accent hover:bg-app-bg"
             onSubmit={handleSubmit}
         >
             <button
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 transition hover:bg-slate-800 hover:text-white"
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-app-text transition hover:bg-app-bg"
                 type="button"
                 onClick={() => setIsExpanded((current) => !current)}
                 aria-expanded={isExpanded}
             >
                 {isExpanded ? (
-                    <ChevronDown size={16} className="text-cyan-400" />
+                    <ChevronDown size={16} className="text-app-accent" />
                 ) : (
-                    <ChevronRight size={16} className="text-cyan-400" />
+                    <ChevronRight size={16} className="text-app-accent" />
                 )}
-                <FolderOpen size={16} className="text-cyan-400" />
+                <FolderOpen size={16} className="text-app-accent" />
                 <span>{hasFolder ? "Open new path" : "Open folder"}</span>
             </button>
 
             {isExpanded && (
-                <div className="mx-3 mb-3 mt-1 flex gap-2 rounded-md border border-slate-800 bg-slate-950/80 p-1 transition focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-500/20">
+                <div className="mx-3 mb-3 mt-1 flex gap-2 rounded-md border border-app-border bg-app-surface p-1 transition focus-within:border-app-accent focus-within:ring-2 focus-within:ring-app-accent/20">
                     <input
                         id="folder-path"
                         type="text"
@@ -81,10 +81,10 @@ export default function FolderPathInput({
                         onChange={(e) => setFolderPath(e.target.value)}
                         onKeyDown={handleKeyDown}
                         disabled={isLoading}
-                        className="min-w-0 flex-1 rounded-md bg-transparent px-3 py-2 text-sm text-white outline-none transition placeholder:text-slate-500 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="min-w-0 flex-1 rounded-md bg-transparent px-3 py-2 text-sm text-app-text outline-none transition placeholder:text-app-muted disabled:cursor-not-allowed disabled:opacity-60"
                     />
                     <button
-                        className="inline-flex h-10 w-11 items-center justify-center rounded-md bg-cyan-600 text-white transition hover:bg-cyan-500 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+                        className="inline-flex h-10 w-11 items-center justify-center rounded-md bg-app-accent text-app-on-accent transition hover:opacity-90 disabled:cursor-not-allowed disabled:bg-app-border disabled:text-app-muted"
                         type="submit"
                         disabled={!trimmedFolderPath || isLoading}
                         aria-label="Open folder"

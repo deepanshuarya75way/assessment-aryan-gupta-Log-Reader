@@ -170,7 +170,7 @@ function LogViewer() {
 
 
     return (
-        <div className="flex h-[calc(100vh-3rem)] flex-col rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-black/20">
+        <div className="flex h-screen flex-col  border border-slate-800 bg-slate-900 shadow-2xl shadow-black/20">
             <div className="flex items-center justify-between gap-4 border-b border-slate-800 px-4 py-3">
                 <div className="min-w-0">
                     <h2 className="text-lg font-semibold text-slate-100">Log Viewer</h2>

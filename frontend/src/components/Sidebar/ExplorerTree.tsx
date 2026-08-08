@@ -8,7 +8,7 @@ type ExplorerTreeProps = {
 export default function ExplorerTree({ rootFolder }: ExplorerTreeProps) {
     return (
         <div className="px-3 py-2">
-            <h2 className="mb-2 text-sm font-semibold text-cyan-300">
+            <h2 className="mb-2 text-sm font-semibold text-app-accent">
                 {rootFolder.name}
             </h2>
 

@@ -68,7 +68,7 @@ function App() {
           onResizeStart={handleSidebarResizeStart}
         />
 
-        <main className="min-w-0 flex-1 p-4">
+        <main className="min-w-0 flex-1 px-2 ">
           <LogViewer />
         </main>
         

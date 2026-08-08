@@ -1,5 +1,90 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-muted: var(--app-surface-muted);
+  --color-app-border: var(--app-border);
+  --color-app-text: var(--app-text);
+  --color-app-muted: var(--app-muted);
+  --color-app-accent: var(--app-accent);
+  --color-app-on-accent: var(--app-on-accent);
+}
+
+:root {
+  color-scheme: light;
+
+  --app-bg: #e2ebf5;
+  --app-surface: #c0ccdb;
+  --app-surface-muted: #f1f5f9;
+  --app-border: #cbd5e1;
+  --app-text: #09132b;
+  --app-muted: #041d3d;
+  --app-accent: #485a81;
+  --app-on-accent: #ddcece;
+
+  --color-slate-950: var(--app-bg);
+  --color-slate-900: var(--app-surface);
+  --color-slate-800: var(--app-border);
+  --color-slate-700: #94a3b8;
+  --color-slate-600: #64748b;
+  --color-slate-500: var(--app-muted);
+  --color-slate-400: #334155;
+  --color-slate-300: #1e293b;
+  --color-slate-200: #172033;
+  --color-slate-100: var(--app-text);
+  --color-white: var(--app-text);
+
+  --color-cyan-600: var(--app-accent);
+  --color-cyan-500: #2563eb;
+  --color-cyan-400: #0284c7;
+  --color-cyan-300: #0369a1;
+}
+
+html.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #030820;
+  --app-surface: #0f172a;
+  --app-surface-muted: #1e293b;
+  --app-border: #334155;
+  --app-text: #f8fafc;
+  --app-muted: #94a3b8;
+  --app-accent: #22d3ee;
+  --app-on-accent: #010514;
+
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-white: #ffffff;
+
+  --color-cyan-600: #0891b2;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-300: #67e8f9;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
 .scrollbar-hidden {
   scrollbar-width: none;
   -ms-overflow-style: none;

@@ -61,13 +61,13 @@ export default function TreeNode({ node, depth }: TreeNodeProps) {
                 onClick={handleClick}
                 onDoubleClick={handleDoubleClick}
                 style={{ paddingLeft: `${depth * 16 + 12}px` }}
-                className="group flex w-full items-center gap-2 rounded-md py-1.5 pr-3 text-left text-sm text-slate-300 transition  hover:bg-slate-800 hover:text-white active:translate-x-0"
+                className="group flex w-full items-center gap-2 rounded-md py-1.5 pr-3 text-left text-sm text-app-muted transition hover:bg-app-surface-muted hover:text-app-text active:translate-x-0"
                 type="button"
             >
-                <span className="flex w-3 shrink-0 items-center justify-center text-slate-500 transition group-hover:text-cyan-300">
+                <span className="flex w-3 shrink-0 items-center justify-center text-app-muted transition group-hover:text-app-accent">
                     {isFolder ? (expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />) : null}
                 </span>
-                <span className="flex shrink-0 items-center text-slate-400 transition group-hover:text-cyan-300">
+                <span className="flex shrink-0 items-center text-app-muted transition group-hover:text-app-accent">
                     {isFolder ? (
                         expanded ? <FolderOpen size={15} /> : <Folder size={15} />
                     ) : (
@@ -75,7 +75,7 @@ export default function TreeNode({ node, depth }: TreeNodeProps) {
                     )}
                 </span>
                 <span className="truncate">{node.name}</span>
-                {loading && <Loader2 size={13} className="ml-auto shrink-0 animate-spin text-cyan-400" />}
+                {loading && <Loader2 size={13} className="ml-auto shrink-0 animate-spin text-app-accent" />}
             </button>
 
             {error && <p className="py-1 pl-10 text-xs text-red-400">{error}</p>}
@@ -83,7 +83,7 @@ export default function TreeNode({ node, depth }: TreeNodeProps) {
             {expanded && children && (
                 <div>
                     {children.length === 0 ? (
-                        <p className="py-1 pl-10 text-xs text-slate-500">Empty folder</p>
+                        <p className="py-1 pl-10 text-xs text-app-muted">Empty folder</p>
                     ) : (
                         children.map((child) => (
                             <TreeNode key={child.path} node={child} depth={depth + 1} />
